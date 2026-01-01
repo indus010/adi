@@ -1,0 +1,31 @@
+# Temporary pubspec for web builds that excludes firebase_messaging
+name: app_counsellor
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  common:
+    path: ../../packages/common
+  web_socket_channel: ^2.4.0
+  cupertino_icons: ^1.0.8
+  firebase_core: ^3.6.0
+  # firebase_messaging and flutter_local_notifications excluded for web builds
+
+  flutter_webrtc: any
+  uuid: any
+  shared_preferences: any
+  flutter_secure_storage: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+

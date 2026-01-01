@@ -1,0 +1,35 @@
+
+class DeviceTokenSerializer(serializers.ModelSerializer):
+    """Serializer for device tokens."""
+    
+    class Meta:
+        model = DeviceToken
+        fields = (
+            'id',
+            'token',
+            'platform',
+            'app_type',
+            'is_active',
+            'created_at',
+        )
+        read_only_fields = ('id', 'created_at')
+
+
+class ReminderSerializer(serializers.ModelSerializer):
+    """Serializer for reminders."""
+    
+    class Meta:
+        model = Reminder
+        fields = (
+            'id',
+            'reminder_type',
+            'title',
+            'message',
+            'scheduled_for',
+            'is_sent',
+            'sent_at',
+            'push_sent',
+            'created_at',
+        )
+        read_only_fields = ('id', 'is_sent', 'sent_at', 'push_sent', 'created_at')
+

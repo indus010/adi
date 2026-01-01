@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "740167831174",
+    "project_id": "comsoulsupportuser",
+    "storage_bucket": "comsoulsupportuser.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:740167831174:android:afcc72a8b8532fbe6a8b07",
+        "android_client_info": {
+          "package_name": "com.soulsupport.user"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA8mLEEsUv8NNWvdoe5OvZDse7zMTSURYU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

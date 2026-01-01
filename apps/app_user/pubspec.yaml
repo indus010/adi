@@ -1,0 +1,48 @@
+# Temporary pubspec for web builds that excludes firebase_messaging
+# Copy this to pubspec.yaml when building for web, then restore original
+name: app_user
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  shared_preferences: ^2.2.2
+  common:
+    path: ../../packages/common
+  path_provider_linux: ^2.2.1
+  path_provider_windows: ^2.3.0
+  just_audio: ^0.9.36
+  audio_session: ^0.1.18
+  image_picker: ^1.0.0
+  firebase_core: ^3.6.0
+  share_plus: ^10.0.0
+  # firebase_messaging and flutter_local_notifications excluded for web builds
+  # The notification_service stub handles this gracefully
+  url_launcher: ^6.1.7
+  permission_handler: ^11.3.1
+
+  web_socket_channel: any
+  uuid: any
+  flutter_webrtc: any
+  firebase_messaging: any
+  flutter_local_notifications: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+  firebase_messaging: any
+  flutter_local_notifications: any
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/soul_support_logo.png
+    - assets/images/soul_support.jpg
+

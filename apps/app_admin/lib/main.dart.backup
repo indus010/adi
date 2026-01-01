@@ -1,0 +1,58 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'utils/theme.dart';
+import 'screens/dashboard_screen.dart';
+import 'screens/management_screens.dart';
+import 'screens/charts_screens.dart';
+import 'screens/metrics_screens.dart';
+
+void main() {
+  runApp(const ProviderScope(child: AdminDashboardApp()));
+}
+
+class AdminDashboardApp extends StatelessWidget {
+  const AdminDashboardApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final _router = GoRouter(
+      initialLocation: '/',
+      routes: [
+        GoRoute(path: '/', builder: (context, state) => const DashboardShell()),
+        GoRoute(path: '/users', builder: (context, state) => const UserManagementScreen()),
+        GoRoute(path: '/counsellors', builder: (context, state) => const CounsellorManagementScreen()),
+        GoRoute(path: '/doctors', builder: (context, state) => const DoctorManagementScreen()),
+        GoRoute(path: '/sessions', builder: (context, state) => const SessionManagementScreen()),
+        GoRoute(path: '/finance', builder: (context, state) => const FinanceReportsScreen()),
+        GoRoute(path: '/flags', builder: (context, state) => const FlagsSafetyScreen()),
+        GoRoute(path: '/settings', builder: (context, state) => const SettingsScreen()),
+        GoRoute(path: '/profile', builder: (context, state) => const ProfileScreen()),
+        // Charts
+        GoRoute(path: '/bar-chart', builder: (context, state) => const BarChartPage()),
+        GoRoute(path: '/line-chart', builder: (context, state) => const LineChartPage()),
+        GoRoute(path: '/pie-chart', builder: (context, state) => const PieChartPage()),
+        GoRoute(path: '/profile-bar-chart', builder: (context, state) => const ProfileBarChartPage()),
+        // Metrics
+        GoRoute(path: '/metrics/active-doctors', builder: (context, state) => const ActiveDoctorsMetricsScreen()),
+        GoRoute(path: '/metrics/inactive-doctors', builder: (context, state) => const InactiveDoctorsMetricsScreen()),
+        GoRoute(path: '/metrics/active-counsellors', builder: (context, state) => const ActiveCounsellorsMetricsScreen()),
+        GoRoute(path: '/metrics/inactive-counsellors', builder: (context, state) => const InactiveCounsellorsMetricsScreen()),
+        GoRoute(path: '/metrics/daily-sessions', builder: (context, state) => const DailySessionsMetricsScreen()),
+        GoRoute(path: '/metrics/total-sessions', builder: (context, state) => const TotalSessionsMetricsScreen()),
+        GoRoute(path: '/metrics/total-revenue', builder: (context, state) => const TotalRevenueMetricsScreen()),
+        GoRoute(path: '/metrics/revenue-from-counsellors', builder: (context, state) => const RevenueFromCounsellorsMetricsScreen()),
+        GoRoute(path: '/metrics/revenue-per-doctor', builder: (context, state) => const RevenuePerDoctorMetricsScreen()),
+        GoRoute(path: '/metrics/active-users', builder: (context, state) => const ActiveUsersMetricsScreen()),
+        GoRoute(path: '/metrics/new-users-today', builder: (context, state) => const NewUsersTodayMetricsScreen()),
+      ],
+    );
+
+    return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
+      title: 'Admin Dashboard',
+      theme: AppTheme.light,
+      routerConfig: _router,
+    );
+  }
+}
